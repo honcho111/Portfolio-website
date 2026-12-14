@@ -1,0 +1,172 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { siGithub } from "simple-icons";
+
+import { BrandIcon } from "@/components/brand-icon";
+import { navLinks, site } from "@/lib/content";
+
+const sectionIds = ["hero", "featured-projects", "about", "contact"];
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string>("#hero");
+
+  useEffect(() => {
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+
+    if (sections.length === 0) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visible) {
+          setActive(`#${visible.target.id}`);
+        }
+      },
+      {
+        rootMargin: "-38% 0px -52% 0px",
+        threshold: [0, 0.2, 0.5, 1],
+      },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur-md">
+      <div className="shell flex h-16 items-center justify-between gap-4 md:h-[72px]">
+        <a href="#hero" className="flex items-center gap-3">
+          <span className="grid size-8 place-items-center rounded-[6px] bg-ink text-[10px] font-semibold tracking-[0.08em] text-canvas">
+            {site.initials}
+          </span>
+          <span className="hidden text-[11px] font-medium tracking-[0.22em] text-ink sm:block">
+            {site.brand}
+          </span>
+          <span className="sr-only">— back to top</span>
+        </a>
+
+        <nav aria-label="Primary" className="hidden md:block">
+          <ul className="flex items-center gap-1">
+            {navLinks.map((link) => {
+              const isActive = active === link.href;
+
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`rounded-full px-3 py-2 text-sm transition-colors duration-200 ${
+                      isActive
+                        ? "bg-ink/[0.06] text-ink"
+                        : "text-muted hover:text-ink"
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile (opens in a new tab)"
+            className="inline-flex size-10 items-center justify-center gap-2 rounded-full border border-line text-muted transition-colors duration-200 hover:border-ink hover:text-ink sm:w-auto sm:px-3"
+          >
+            <BrandIcon icon={siGithub} className="size-4" />
+            <span className="hidden text-xs font-medium sm:inline">GitHub</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="grid size-10 place-items-center rounded-full border border-line text-ink transition-colors duration-200 hover:border-ink md:hidden"
+          >
+            {open ? (
+              <X className="size-5" aria-hidden="true" />
+            ) : (
+              <Menu className="size-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobile-navigation"
+        hidden={!open}
+        className="border-t border-line bg-canvas md:hidden"
+      >
+        <nav aria-label="Mobile" className="shell py-4">
+          <ul className="flex flex-col">
+            {navLinks.map((link, index) => {
+              const isActive = active === link.href;
+
+              return (
+                <li key={link.href} className="border-b border-line last:border-0">
+                  <a
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex min-h-12 items-center justify-between text-sm ${
+                      isActive ? "font-medium text-ink" : "text-muted"
+                    }`}
+                  >
+                    {link.label}
+                    <span aria-hidden="true" className="text-xs text-muted">
+                      0{index + 1}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-muted"
+          >
+            <BrandIcon icon={siGithub} className="size-4" />
+            GitHub profile
+            <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+  );
+}
