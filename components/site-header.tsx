@@ -61,8 +61,13 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur-md">
+      <div aria-hidden="true" className="scroll-progress" />
+
       <div className="shell flex h-16 items-center justify-between gap-4 md:h-[72px]">
-        <a href="#hero" className="flex items-center gap-3">
+        <a
+          href="#hero"
+          className="flex items-center gap-3 transition-opacity duration-200 hover:opacity-70"
+        >
           <span className="grid size-8 place-items-center rounded-[6px] bg-ink text-[10px] font-semibold tracking-[0.08em] text-canvas">
             {site.initials}
           </span>
@@ -81,11 +86,11 @@ export function SiteHeader() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`rounded-full px-3 py-2 text-sm transition-colors duration-200 ${
+                    aria-current={isActive ? "location" : undefined}
+                    className={`inline-flex min-h-10 items-center rounded-full px-3.5 text-sm transition-colors duration-200 ${
                       isActive
-                        ? "bg-ink/[0.06] text-ink"
-                        : "text-muted hover:text-ink"
+                        ? "bg-ink font-medium text-canvas"
+                        : "text-muted hover:bg-ink/[0.05] hover:text-ink"
                     }`}
                   >
                     {link.label}
@@ -102,7 +107,7 @@ export function SiteHeader() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile (opens in a new tab)"
-            className="inline-flex size-10 items-center justify-center gap-2 rounded-full border border-line text-muted transition-colors duration-200 hover:border-ink hover:text-ink sm:w-auto sm:px-3"
+            className="inline-flex size-11 items-center justify-center gap-2 rounded-full border border-line text-muted transition-colors duration-200 hover:border-ink hover:text-ink sm:w-auto sm:px-3"
           >
             <BrandIcon icon={siGithub} className="size-4" />
             <span className="hidden text-xs font-medium sm:inline">GitHub</span>
@@ -114,7 +119,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-navigation"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid size-10 place-items-center rounded-full border border-line text-ink transition-colors duration-200 hover:border-ink md:hidden"
+            className="grid size-11 place-items-center rounded-full border border-line text-ink transition-colors duration-200 hover:border-ink md:hidden"
           >
             {open ? (
               <X className="size-5" aria-hidden="true" />
@@ -128,7 +133,7 @@ export function SiteHeader() {
       <div
         id="mobile-navigation"
         hidden={!open}
-        className="border-t border-line bg-canvas md:hidden"
+        className="max-h-[calc(100svh-4rem)] overflow-y-auto overscroll-contain border-t border-line bg-canvas md:hidden"
       >
         <nav aria-label="Mobile" className="shell py-4">
           <ul className="flex flex-col">
@@ -140,8 +145,8 @@ export function SiteHeader() {
                   <a
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`flex min-h-12 items-center justify-between text-sm ${
+                    aria-current={isActive ? "location" : undefined}
+                    className={`flex min-h-12 items-center justify-between text-sm transition-colors duration-200 hover:text-ink ${
                       isActive ? "font-medium text-ink" : "text-muted"
                     }`}
                   >
@@ -159,7 +164,7 @@ export function SiteHeader() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-muted"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors duration-200 hover:text-ink"
           >
             <BrandIcon icon={siGithub} className="size-4" />
             GitHub profile

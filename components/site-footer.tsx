@@ -75,7 +75,7 @@ export function SiteFooter() {
                       {job.type}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-muted">
+                  <p className="mt-1 text-xs leading-relaxed tabular-nums text-muted">
                     {job.company} · {job.start} —{" "}
                     {job.end ?? "Present"}
                   </p>
@@ -98,12 +98,12 @@ export function SiteFooter() {
           </section>
 
           <section id="contact" aria-labelledby="contact-heading">
-            <div className="rounded-[8px] border border-line bg-white p-5 sm:p-6">
+            <div className="flex h-full flex-col rounded-[8px] bg-ink p-6 text-canvas sm:p-7">
               <div className="flex items-center justify-between gap-3">
-                <h2 id="contact-heading" className="eyebrow">
+                <h2 id="contact-heading" className="eyebrow text-canvas/60">
                   Contact
                 </h2>
-                <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-muted">
+                <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-canvas/60">
                   <span
                     aria-hidden="true"
                     className="size-1.5 rounded-full bg-accent"
@@ -112,16 +112,16 @@ export function SiteFooter() {
                 </span>
               </div>
 
-              <p className="mt-4 text-xl font-semibold tracking-[-0.02em] text-balance">
+              <p className="mt-5 text-2xl font-semibold tracking-[-0.025em] text-balance">
                 {contact.headline}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
+              <p className="mt-2 text-sm leading-relaxed text-canvas/70">
                 {contact.body}
               </p>
 
               <a
                 href={`mailto:${site.email}`}
-                className="btn btn-primary mt-5 w-full"
+                className="btn group mt-6 w-full bg-canvas text-ink hover:bg-white"
               >
                 <Mail className="size-4" aria-hidden="true" />
                 {contact.cta}
@@ -129,18 +129,18 @@ export function SiteFooter() {
 
               <a
                 href={`mailto:${site.email}`}
-                className="mt-3 inline-block break-all text-xs text-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
+                className="mt-4 inline-block break-all text-xs text-canvas/75 underline decoration-canvas/30 underline-offset-4 transition-colors duration-200 hover:text-canvas hover:decoration-canvas"
               >
                 {site.email}
               </a>
 
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-auto flex flex-wrap gap-2 pt-5">
                 <a
                   href={site.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile (opens in a new tab)"
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-3 text-xs text-muted transition-colors duration-200 hover:border-ink hover:text-ink"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-canvas/20 px-3 text-xs text-canvas/75 transition-colors duration-200 hover:border-canvas hover:bg-canvas hover:text-ink"
                 >
                   <BrandIcon icon={linkedin} className="size-3.5" />
                   LinkedIn
@@ -150,7 +150,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile (opens in a new tab)"
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-3 text-xs text-muted transition-colors duration-200 hover:border-ink hover:text-ink"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-canvas/20 px-3 text-xs text-canvas/75 transition-colors duration-200 hover:border-canvas hover:bg-canvas hover:text-ink"
                 >
                   <BrandIcon icon={siGithub} className="size-3.5" />
                   GitHub

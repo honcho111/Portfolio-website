@@ -19,6 +19,7 @@ export const site = {
     "https://www.linkedin.com/in/dicksonasogwa/",
   github: process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/honcho111",
   location: "Nigeria · Working with clients worldwide",
+  country: "Nigeria",
   availability: "Open to opportunities",
   experienceYears: "4+",
 } as const;
@@ -31,9 +32,9 @@ export const hero = {
   primaryCta: { label: "View projects", href: "#featured-projects" },
   secondaryCta: { label: "Get in touch", href: "#contact" },
   meta: [
-    `${site.experienceYears} years experience`,
-    "Design → build → advertise",
-    "Remote · Worldwide",
+    { label: "Experience", value: `${site.experienceYears} years` },
+    { label: "Process", value: "Design → build → advertise" },
+    { label: "Based", value: "Remote · Worldwide" },
   ],
 } as const;
 

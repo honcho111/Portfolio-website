@@ -7,7 +7,7 @@ export function TechStack() {
     <section
       id="tech-stack"
       aria-labelledby="tech-stack-title"
-      className="shell py-20 md:py-24"
+      className="shell py-16 md:py-20"
     >
       <div className="reveal">
         <SectionHeading
@@ -19,24 +19,27 @@ export function TechStack() {
         />
       </div>
 
-      <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-12 border-t border-line">
         {techCategories.map((category, index) => (
-          <div key={category.name}>
-            <div className="flex items-baseline justify-between gap-3 border-b border-line pb-3">
-              <h3
-                id={`tech-category-${index}`}
-                className="text-sm font-medium text-ink"
-              >
-                {category.name}
-              </h3>
-              <span className="text-[10px] tracking-[0.16em] text-muted">
+          <div
+            key={category.name}
+            className="grid gap-5 border-b border-line py-7 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:items-start md:gap-12 md:py-8"
+          >
+            <div className="flex gap-4">
+              <span className="mt-1 text-[10px] font-medium tabular-nums tracking-[0.16em] text-muted">
                 {String(index + 1).padStart(2, "0")}
               </span>
+              <div className="min-w-0">
+                <h3 className="text-lg font-medium tracking-[-0.01em] text-ink">
+                  {category.name}
+                </h3>
+                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted">
+                  {category.blurb}
+                </p>
+              </div>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-muted">
-              {category.blurb}
-            </p>
-            <ul className="mt-4 flex flex-wrap gap-2">
+
+            <ul className="flex flex-wrap gap-2 md:justify-end">
               {category.items.map((item) => (
                 <li key={item.label}>
                   <span className="chip">

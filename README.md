@@ -40,8 +40,8 @@ Everything else is presentation. Replace the placeholder project links (`links.g
 
 ## Images
 
-- `public/portrait.jpg` — hero portrait, 4:5 (1200 × 1500). Optimised automatically by `next/image`.
-- `public/portrait-avatar.jpg` — square avatar, 320 × 320, used in the footer and social card.
+- `public/portrait.jpg` — hero portrait, 4:5 (1200 × 1500), also used in the social card and JSON-LD. Optimised automatically by `next/image`.
+- `public/portrait-avatar.jpg` — square avatar, 320 × 320, used in the footer.
 
 Keep the aspect ratios when swapping in a new photo. Project artwork is inline SVG in [`components/project-art.tsx`](components/project-art.tsx); replace it with real screenshots when available.
 
@@ -83,7 +83,7 @@ app/
 components/
   site-header.tsx      sticky nav, mobile menu, scroll spy
   hero.tsx             portrait, headline, CTAs, availability
-  tech-stack.tsx       grouped tool grid
+  tech-stack.tsx       grouped tool index
   projects.tsx         featured project cards
   site-footer.tsx      about, experience, education, contact
   project-art.tsx      inline SVG project thumbnails
@@ -100,4 +100,4 @@ public/
 
 ## Accessibility
 
-Semantic landmarks and heading order, a skip link, visible `:focus-visible` styles, descriptive alt text, `aria-expanded` on the mobile menu, and `prefers-reduced-motion` support for the scroll-reveal and availability pulse. The accent green (`#10B981`) is used only for the availability dot.
+Semantic landmarks and heading order, a skip link, visible `:focus-visible` styles, descriptive alt text, `aria-expanded` on the mobile menu, and `prefers-reduced-motion` support for the hero intro, scroll-reveal, scroll progress and availability pulse. The accent green (`#10B981`) is used only for the availability dot.

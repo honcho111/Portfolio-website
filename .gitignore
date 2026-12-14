@@ -38,3 +38,4 @@ next-env.d.ts
 # agent tooling
 .agents/
 skills-lock.json
+opencode.json
