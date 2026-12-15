@@ -13,12 +13,8 @@ export function Hero() {
     >
       <div className="grid items-center gap-12 md:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div className="order-2 min-w-0 md:order-1">
-          <p className="eyebrow intro intro-1 flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="hidden h-px w-8 shrink-0 bg-ink/25 sm:block"
-            />
-            <span className="min-w-0">{hero.eyebrow}</span>
+          <p className="eyebrow intro intro-1">
+            {hero.eyebrow}
           </p>
 
           <h1
@@ -99,11 +95,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="mt-5 flex items-center gap-4">
-            <span className="eyebrow">Portrait / 2026</span>
-            <span aria-hidden="true" className="h-px flex-1 bg-line" />
-            <span className="eyebrow">{site.country}</span>
-          </div>
+
         </div>
       </div>
     </section>

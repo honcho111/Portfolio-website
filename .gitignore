@@ -39,3 +39,6 @@ next-env.d.ts
 .agents/
 skills-lock.json
 opencode.json
+
+# generated documents (local exports, not site source)
+generated_documents/

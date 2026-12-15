@@ -127,20 +127,13 @@ export function SiteFooter() {
                 {contact.cta}
               </a>
 
-              <a
-                href={`mailto:${site.email}`}
-                className="mt-4 inline-block break-all text-xs text-canvas/75 underline decoration-canvas/30 underline-offset-4 transition-colors duration-200 hover:text-canvas hover:decoration-canvas"
-              >
-                {site.email}
-              </a>
-
-              <div className="mt-auto flex flex-wrap gap-2 pt-5">
+              <div className="mt-auto grid w-full grid-cols-1 gap-2 pt-6 min-[360px]:grid-cols-2">
                 <a
                   href={site.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile (opens in a new tab)"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-canvas/20 px-3 text-xs text-canvas/75 transition-colors duration-200 hover:border-canvas hover:bg-canvas hover:text-ink"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-canvas/20 px-3 text-xs text-canvas/75 transition-colors duration-200 hover:border-canvas hover:bg-canvas hover:text-ink"
                 >
                   <BrandIcon icon={linkedin} className="size-3.5" />
                   LinkedIn
@@ -150,7 +143,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile (opens in a new tab)"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-canvas/20 px-3 text-xs text-canvas/75 transition-colors duration-200 hover:border-canvas hover:bg-canvas hover:text-ink"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-canvas/20 px-3 text-xs text-canvas/75 transition-colors duration-200 hover:border-canvas hover:bg-canvas hover:text-ink"
                 >
                   <BrandIcon icon={siGithub} className="size-3.5" />
                   GitHub

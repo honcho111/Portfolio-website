@@ -14,8 +14,6 @@ export function Projects() {
       <div className="reveal">
         <SectionHeading
           id="featured-projects-title"
-          index={sectionCopy.projects.index}
-          label={sectionCopy.projects.label}
           title={sectionCopy.projects.title}
           description={sectionCopy.projects.description}
         />
@@ -53,16 +51,6 @@ export function Projects() {
                     </li>
                   ))}
                 </ul>
-
-                <div className="mt-auto flex items-center gap-2 border-t border-line pt-5">
-                  <span
-                    aria-hidden="true"
-                    className="size-1.5 rounded-full bg-line"
-                  />
-                  <span className="text-[10px] uppercase tracking-[0.14em] text-muted">
-                    Case study soon
-                  </span>
-                </div>
               </div>
             </article>
           </li>
@@ -85,7 +73,7 @@ export function Projects() {
 
             <div className="relative">
               <p className="max-w-[19rem] text-2xl font-semibold tracking-[-0.03em] text-balance">
-                Browse repositories, experiments and side builds.
+                See more of my code, experiments, and side projects.
               </p>
               <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-canvas/25 px-4 py-2 text-xs font-medium text-canvas transition-colors duration-200 group-hover:bg-canvas group-hover:text-ink">
                 GitHub

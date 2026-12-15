@@ -50,8 +50,10 @@ export type TechIconName =
   | "css3"
   | "tailwindcss"
   | "javascript"
-  | "nodejs"
+  | "typescript"
   | "react"
+  | "nextjs"
+  | "nodejs"
   | "git"
   | "github"
   | "photoshop"
@@ -81,8 +83,10 @@ export const techCategories: TechCategory[] = [
       { label: "CSS3", icon: "css3" },
       { label: "Tailwind CSS", icon: "tailwindcss" },
       { label: "JavaScript", icon: "javascript" },
-      { label: "Node.js", icon: "nodejs" },
+      { label: "TypeScript", icon: "typescript" },
       { label: "React", icon: "react" },
+      { label: "Next.js", icon: "nextjs" },
+      { label: "Node.js", icon: "nodejs" },
       { label: "Git", icon: "git" },
       { label: "GitHub", icon: "github" },
     ],
@@ -165,7 +169,7 @@ export const projects: Project[] = [
 
 export const about = {
   statement: "Designer’s eye. Engineer’s discipline.",
-  bio: "Creative designer and web developer with 4+ years of experience building conversion-focused websites and managing Meta ad campaigns for clients worldwide. I combine engineering rigour with design sensibility to deliver digital products that look great and perform better.",
+  bio: "I’m a creative designer and web developer with 4+ years of experience building conversion-focused websites and managing Meta ad campaigns for clients worldwide. I care as much about how a product feels as how it’s built, so the work looks sharp and performs where it counts.",
   education: {
     institution: "University of Nigeria, Nsukka",
     degree: "BSc, Electronic Engineering",
@@ -214,7 +218,7 @@ export const experience: Experience[] = [
 
 export const contact = {
   headline: "Let’s build something useful.",
-  body: "Have a project in mind, or a site that needs to perform better? Tell me what you’re working on and where you’re stuck.",
+  body: "Have a project in mind, or a site that needs to work harder? Send me a note about what you’re building and where you’re stuck.",
   cta: "Contact me",
 } as const;
 
@@ -224,13 +228,13 @@ export const sectionCopy = {
     label: "Tech stack",
     title: "The stack behind the work.",
     description:
-      "Design, development, advertising and deployment — one toolkit, end to end.",
+      "Design, development, advertising and deployment in one toolkit, end to end.",
   },
   projects: {
     index: "02",
     label: "Featured projects",
-    title: "Selected work.",
+    title: "Featured projects",
     description:
-      "Three builds that show how I think about systems, interfaces and shipping.",
+      "Three projects that show how I approach systems, interfaces, and shipping.",
   },
 } as const;

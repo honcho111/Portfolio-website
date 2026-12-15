@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import { siGithub } from "simple-icons";
 
 import { BrandIcon } from "@/components/brand-icon";
+import { linkedin } from "@/lib/brand-paths";
 import { navLinks, site } from "@/lib/content";
 
 const sectionIds = ["hero", "featured-projects", "about", "contact"];
@@ -63,21 +64,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur-md">
       <div aria-hidden="true" className="scroll-progress" />
 
-      <div className="shell flex h-16 items-center justify-between gap-4 md:h-[72px]">
-        <a
-          href="#hero"
-          className="flex items-center gap-3 transition-opacity duration-200 hover:opacity-70"
-        >
-          <span className="grid size-8 place-items-center rounded-[6px] bg-ink text-[10px] font-semibold tracking-[0.08em] text-canvas">
-            {site.initials}
-          </span>
-          <span className="hidden text-[11px] font-medium tracking-[0.22em] text-ink sm:block">
-            {site.brand}
-          </span>
-          <span className="sr-only">— back to top</span>
-        </a>
-
-        <nav aria-label="Primary" className="hidden md:block">
+      <div className="shell flex h-16 items-center justify-end md:grid md:h-[72px] md:grid-cols-[1fr_auto_1fr] md:items-center">
+        <nav aria-label="Primary" className="hidden md:col-start-2 md:block md:justify-self-center">
           <ul className="flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = active === link.href;
@@ -101,7 +89,17 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 md:col-start-3 md:justify-self-end">
+          <a
+            href={site.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile (opens in a new tab)"
+            className="inline-flex size-11 items-center justify-center gap-2 rounded-full border border-line text-muted transition-colors duration-200 hover:border-ink hover:text-ink sm:w-auto sm:px-3"
+          >
+            <BrandIcon icon={linkedin} className="size-4" />
+            <span className="hidden text-xs font-medium sm:inline">LinkedIn</span>
+          </a>
           <a
             href={site.github}
             target="_blank"
@@ -159,17 +157,30 @@ export function SiteHeader() {
               );
             })}
           </ul>
-          <a
-            href={site.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setOpen(false)}
-            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors duration-200 hover:text-ink"
-          >
-            <BrandIcon icon={siGithub} className="size-4" />
-            GitHub profile
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div className="mt-4 flex flex-col gap-1">
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors duration-200 hover:text-ink"
+            >
+              <BrandIcon icon={linkedin} className="size-4" />
+              LinkedIn profile
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={site.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors duration-200 hover:text-ink"
+            >
+              <BrandIcon icon={siGithub} className="size-4" />
+              GitHub profile
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </nav>
       </div>
     </header>

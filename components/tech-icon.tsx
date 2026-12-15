@@ -8,9 +8,11 @@ import {
   siJavascript,
   siMeta,
   siNetlify,
+  siNextdotjs,
   siNodedotjs,
   siReact,
   siTailwindcss,
+  siTypescript,
   siVercel,
 } from "simple-icons";
 
@@ -31,8 +33,10 @@ const brandIcons: Record<
   css3: siCss,
   tailwindcss: siTailwindcss,
   javascript: siJavascript,
-  nodejs: siNodedotjs,
+  typescript: siTypescript,
   react: siReact,
+  nextjs: siNextdotjs,
+  nodejs: siNodedotjs,
   git: siGit,
   github: siGithub,
   photoshop: adobePhotoshop,
