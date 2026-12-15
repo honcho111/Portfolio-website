@@ -23,7 +23,7 @@ export default async function Icon() {
           height: "100%",
           display: "flex",
           overflow: "hidden",
-          backgroundColor: "#F3F2EF",
+          borderRadius: "50%",
         }}
       >
         <img
