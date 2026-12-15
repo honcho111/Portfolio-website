@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default:
-      "Asogwa Dickson — Creative Designer, Web Developer & Meta Ads Specialist",
+      "Business Portfolio & Services",
     template: "%s — Asogwa Dickson",
   },
   description: site.description,
@@ -37,13 +37,13 @@ export const metadata: Metadata = {
     url: "/",
     siteName: site.name,
     title:
-      "Asogwa Dickson — Creative Designer, Web Developer & Meta Ads Specialist",
+      "Business Portfolio & Services",
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
     title:
-      "Asogwa Dickson — Creative Designer, Web Developer & Meta Ads Specialist",
+      "Business Portfolio & Services",
     description: site.description,
     images: ["/opengraph-image"],
   },
